@@ -5607,3 +5607,116 @@ a:focus-visible,
     }
 
 }
+/* =========================================
+   ASSISTIVE TOOLS - BACKGROUND IMAGES
+========================================= */
+
+.experience-panel {
+    position: relative;
+    isolation: isolate;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* Individual Card Images */
+
+.experience-panel:nth-child(1) {
+    background-image: url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-panel:nth-child(2) {
+    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-panel:nth-child(3) {
+    background-image: url("https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=900&q=85");
+}
+
+.experience-panel:nth-child(4) {
+    background-image: url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85");
+}
+
+/* Dark Overlay for Readability */
+
+.experience-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        180deg,
+        rgba(30, 20, 29, 0.48) 0%,
+        rgba(30, 20, 29, 0.76) 55%,
+        rgba(30, 20, 29, 0.94) 100%
+    );
+
+    transition: background 0.4s ease;
+}
+
+/* Keep Card Content Above Image */
+
+.experience-panel > * {
+    position: relative;
+    z-index: 2;
+}
+
+.panel-number,
+.panel-icon,
+.panel-category,
+.panel-content h3,
+.panel-content p,
+.panel-link {
+    position: relative;
+    z-index: 2;
+}
+
+/* Warm Rose Hover Effect */
+
+.experience-panel:hover,
+.experience-panel.active {
+    background-position: center;
+    background-size: 110%;
+    border-color: var(--accent);
+}
+
+.experience-panel:hover::after,
+.experience-panel.active::after {
+    background: linear-gradient(
+        180deg,
+        rgba(38, 23, 34, 0.30) 0%,
+        rgba(38, 23, 34, 0.70) 55%,
+        rgba(38, 23, 34, 0.92) 100%
+    );
+}
+
+/* Card Icon Visibility */
+
+.panel-icon {
+    color: #E5B99F;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Card Text Visibility */
+
+.panel-content h3 {
+    color: #FFF4E9;
+}
+
+.panel-content p {
+    color: #F0DEDA;
+}
+
+.panel-category {
+    color: #E8B99D;
+}
+
+.panel-number {
+    color: #F0D9CE;
+}
+
+.panel-link {
+    color: #E8B99D;
+}
